@@ -19,6 +19,7 @@ interface GearStore {
   activeTab: string;
   theme: 'dark' | 'ffxi';
   searchableItems: Record<string, string[]>;
+  itemLongNames: Record<string, string>;
   isLoadingItems: boolean;
   searchTerm: string;
   luaCode: string;
@@ -45,7 +46,7 @@ interface GearStore {
   clearSet: (setName: string) => void;
   clearSets: () => void;
   setIsLoadingItems: (isLoading: boolean) => void;
-  initializeItems: (data: Record<string, string[]>) => void;
+  initializeItems: (data: Record<string, string[]>, longNames: Record<string, string>) => void;
   importSets: (incomingSets: Record<string, GearSet>, bases?: Record<string, string>) => void;
   updateAugments: (setName: string, slot: string, augs: Partial<EquippedItem>) => void;
   setBaseSets: (bases: Record<string, string>) => void;
@@ -61,6 +62,7 @@ export const useGearStore = create<GearStore>()(
       activeTab: "sets.idle",
       theme: 'dark',
       searchableItems: {},
+      itemLongNames: {},
       isLoadingItems: false,
       searchTerm: "",
       luaCode: "",
@@ -85,7 +87,7 @@ export const useGearStore = create<GearStore>()(
 
       setIsLoadingItems: (isLoading) => set({ isLoadingItems: isLoading }),
 
-      initializeItems: (data) => set({ searchableItems: data, isLoadingItems: false }),
+      initializeItems: (data, longNames) => set({ searchableItems: data, itemLongNames: longNames, isLoadingItems: false }),
 
       setTheme: (theme) => set({ theme }),
 
@@ -208,6 +210,7 @@ export const useGearStore = create<GearStore>()(
       partialize: (state) => {
         const rest = { ...state } as Record<string, unknown>;
         delete rest.searchableItems;
+        delete rest.itemLongNames;
         delete rest.searchTerm;
         delete rest.isLoadingItems;
         delete rest.isAugmentModalOpen;
