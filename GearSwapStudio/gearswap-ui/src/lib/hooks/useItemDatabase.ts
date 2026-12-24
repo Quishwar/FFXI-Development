@@ -14,10 +14,13 @@ export function useItemDatabase() {
 
             try {
                 // Dynamic import of the item database
-                const ITEM_DATA = await import('@/data/items.json');
+                const [ITEM_DATA, LONG_NAMES] = await Promise.all([
+                    import('@/data/items.json'),
+                    import('@/data/item-long-names.json'),
+                ]);
 
                 if (isMounted) {
-                    initializeItems(ITEM_DATA.default);
+                    initializeItems(ITEM_DATA.default, LONG_NAMES.default);
                 }
             } catch (err) {
                 if (isMounted) {

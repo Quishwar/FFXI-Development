@@ -14,7 +14,7 @@ export function SlotPicker({ slot, setName }: { slot: string; setName: string })
   const { openAugmentModal } = useUIStore();
   const [open, setOpen] = useState(false);
 
-  const { search, setSearch, filteredItems } = useItemSearch(slot);
+  const { search, setSearch, filteredItems, totalMatches } = useItemSearch(slot);
 
   const itemData = allSets[setName]?.[slot];
 
@@ -135,6 +135,11 @@ export function SlotPicker({ slot, setName }: { slot: string; setName: string })
                             </CommandItem>
                           ))}
                         </CommandGroup>
+                        {totalMatches > filteredItems.length && (
+                          <p className="p-3 text-[10px] italic text-white/40 text-center">
+                            Showing {filteredItems.length} of {totalMatches}. Type more to narrow.
+                          </p>
+                        )}
                       </>
                     )}
                   </CommandList>
